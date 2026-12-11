@@ -141,7 +141,29 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .flip b{font:900 16px Montserrat}
 .flip .pill{font:800 11px Montserrat;letter-spacing:.06em;padding:5px 9px;border-radius:99px;color:#fff;background:var(--mute)}
 .flip .pill.go{background:var(--okd)}.flip .pill.tight{background:#B7791F}.flip .pill.no{background:var(--bad)}
-.locked .ladder,.locked .flip{filter:blur(7px);user-select:none;pointer-events:none}
+.buyer{margin:2px 18px 18px;padding:14px;border-radius:14px;background:var(--sky)}
+.buyer .bh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px;margin-bottom:10px}
+.buyer .bh b{font:900 15px Montserrat;color:var(--navy)}
+.tabs{display:inline-flex;background:#fff;border-radius:99px;padding:3px;border:1px solid #C9D8F2}
+.tabs button{white-space:nowrap;border:0;background:none;border-radius:99px;padding:6px 12px;font:800 12px Montserrat;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bgrid div{background:#fff;border-radius:10px;padding:9px 11px}
+.bgrid span{display:block;font-size:11.5px;color:var(--mute);font-weight:600}
+.bgrid b{font:900 17px Montserrat;color:var(--navy);font-variant-numeric:tabular-nums}
+.bgrid .pf b{color:var(--okd)}.bgrid .pf.neg b{color:var(--bad)}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.buyer .pill{font:800 11px Montserrat;letter-spacing:.06em;padding:5px 9px;border-radius:99px;color:#fff;background:var(--mute);white-space:nowrap}
+.buyer .pill.go{background:var(--okd)}.buyer .pill.tight{background:#B7791F}.buyer .pill.no{background:var(--bad)}
+.assume{flex:1;font-size:11.5px;color:var(--mute);line-height:1.35}.bfoot .pill{flex:none}
+.buyer details{margin-top:8px;font-size:12.5px}
+.buyer summary{cursor:pointer;color:var(--blue);font-weight:700}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.agrid label{font-size:11.5px;color:var(--mute);font-weight:600}
+.agrid input{width:100%;height:36px;border:1.5px solid #C9D8F2;border-radius:8px;padding:0 10px;font:700 14px Inter;color:var(--navy);margin-top:3px}
+.fullsheet{display:block;margin:0 18px 18px;padding:11px 14px;border-radius:12px;border:1.5px dashed #9CC3FF;text-align:center;font:700 13.5px Inter;color:var(--blue);text-decoration:none}
+.fullsheet:hover{background:var(--sky)}
+.locked .ladder,.locked .buyer,.locked .fullsheet{filter:blur(7px);user-select:none;pointer-events:none}
 .gate{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,.85) 30%)}
 .locked .gate{display:flex}
 .gate form{width:100%;max-width:360px;text-align:center}
@@ -326,13 +348,31 @@ footer p+p{margin-top:8px}
             <div class="rung max"><span class="dot">4</span><span class="t">Your MAO<small>Top of your range at full fee</small></span><span class="v" id="r3">$0</span></div>
             <div class="rung walk"><span class="dot">&times;</span><span class="t">Walk-away line<small id="walkNote">Your fee drops to $12K. Above this, follow up later.</small></span><span class="v" id="r4">$0</span></div>
           </div>
-          <div class="flip"><span>Flipper's profit if they buy at <b id="fbp">$0</b><br><span style="color:var(--mute);font-size:12px">Hard money, 5-month hold, 6% to sell</span></span><span style="text-align:right"><b id="fnet">$0</b><br><span class="pill" id="fpill">-</span></span></div>
+          <div class="buyer">
+            <div class="bh"><b>What your buyer makes</b><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="cash">Cash</button><button type="button" role="tab" aria-selected="false" data-m="hm">Hard money</button></div></div>
+            <div class="bgrid">
+              <div><span>Buyer pays you</span><b id="bp">$0</b></div>
+              <div><span id="cashL">Cash in the deal</span><b id="bc">$0</b></div>
+              <div class="pf" id="pfBox"><span>Buyer's profit</span><b id="bn">$0</b></div>
+              <div><span id="roiL">Return on cash</span><b id="br">0%</b></div>
+            </div>
+            <div class="bfoot"><span class="assume" id="assume"></span><span class="pill" id="bpill">-</span></div>
+            <details><summary>Adjust assumptions</summary>
+              <div class="agrid">
+                <label>Selling costs (% of ARV)<input id="aSell" inputmode="decimal" value="8"></label>
+                <label>Months to fix &amp; sell<input id="aHold" inputmode="numeric" value="5"></label>
+                <label>Hard money rate (%)<input id="aRate" inputmode="decimal" value="11"></label>
+                <label>Points (%)<input id="aPts" inputmode="decimal" value="2"></label>
+              </div>
+            </details>
+          </div>
+          <a class="fullsheet" id="fullsheet" href="https://docs.google.com/spreadsheets/d/1v8deAFk71ZJPxe178UqNKkCXQ0pFBndLknPsiV9l4yE/copy" target="_blank" rel="noopener">Want every line item? Get the full Deal Analyzer (free Google Sheet) &rarr;</a>
 
           <div class="gate">
             <form id="gate" novalidate>
               <div class="lock"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
               <h3>Unlock your offer ladder</h3>
-              <p>Opening offer, each concession, your walk-away and the flipper's profit check. Free.</p>
+              <p>Opening offer, each concession, your walk-away and what your buyer makes, cash or hard money. Free.</p>
               <input type="text" name="firstName" placeholder="First name" autocomplete="given-name" required>
               <input type="email" name="email" placeholder="Email" autocomplete="email" required>
               <input type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel">
@@ -489,14 +529,25 @@ footer p+p{margin-top:8px}
     raf = requestAnimationFrame(step);
   };
 
-  // hard-money flip check (port of the Buying Hero Deal Analyzer)
-  const flipNet = (pp, rehab, arv) => {
-    const hold = 5, purch = 1400 + pp * .0055 + pp * .0065 + 275 + 250 + 545;
-    const loan = pp * .9 + rehab, lend = loan * (.1124 / 12) * hold + loan * .0175;
-    const holdc = 600 * hold + pp * .01 / 12 * hold;
-    const sale = arv * (.03 + .03 + .007 + .0038) + 400;
-    return (arv - sale) - (pp + rehab + purch + lend) - holdc;
+  // buyer's side: simple cash vs hard money estimate (full detail lives in the Deal Analyzer sheet)
+  let mode = 'cash';
+  const aNum = (id, d) => { const v = parseFloat($(id).value); return Number.isFinite(v) && v >= 0 ? v : d; };
+  const buyerSide = (price, rehab, arv) => {
+    const sellPct = aNum('aSell', 8) / 100, months = aNum('aHold', 5), rate = aNum('aRate', 11) / 100, pts = aNum('aPts', 2) / 100;
+    const buyClose = price * .02, sell = arv * sellPct, hold = months * (600 + price * .01 / 12);
+    if (mode === 'cash') {
+      const cashIn = price + rehab + buyClose + hold, profit = arv - sell - cashIn;
+      return { cashIn, profit, roi: cashIn > 0 ? profit / cashIn : 0, line: `${Math.round(sellPct*100)}% to sell, 2% to buy, ${months}-month hold, $600/mo carrying + taxes` };
+    }
+    const loan = price * .9 + rehab, interest = loan * rate / 12 * months, points = loan * pts;
+    const cashIn = price * .1 + buyClose + points + interest + hold;
+    const profit = arv - sell - price - rehab - buyClose - hold - interest - points;
+    return { cashIn, profit, roi: cashIn > 0 ? profit / cashIn : 0, line: `10% down, lender covers repairs, ${+(rate*100).toFixed(2)}% + ${+(pts*100).toFixed(2)} pts, ${Math.round(sellPct*100)}% to sell, ${months}-month hold` };
   };
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.m; document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); calc();
+  }));
+  ['aSell','aHold','aRate','aPts'].forEach(id => $(id).addEventListener('input', () => calc()));
 
   let last = {};
   function calc() {
@@ -551,11 +602,17 @@ footer p+p{margin-top:8px}
     const vals = [anchor, r1, r2, r3, walk];
     vals.forEach((x, i) => $('r' + i).textContent = arv > 0 ? money(x) : '$0');
     $('walkNote').textContent = minFee < fee ? `Your fee drops to ${short(minFee)}. Above this, follow up later.` : 'Your floor. Above this, follow up later.';
-    const net = flipNet(buyerMax, rep, arv);
-    $('fbp').textContent = money(buyerMax);
-    $('fnet').textContent = arv > 0 ? money(net) : '$0';
-    const pill = $('fpill'); pill.className = 'pill';
-    if (arv > 0) { if (net >= 25000) { pill.classList.add('go'); pill.textContent = 'BUYER SAYS YES'; } else if (net >= 12000) { pill.classList.add('tight'); pill.textContent = 'TIGHT'; } else { pill.classList.add('no'); pill.textContent = 'BUYER PASSES'; } }
+    const bs = buyerSide(buyerMax, rep, arv);
+    $('bp').textContent = arv > 0 ? money(buyerMax) : '$0';
+    $('bc').textContent = arv > 0 ? money(bs.cashIn) : '$0';
+    $('bn').textContent = arv > 0 ? money(bs.profit) : '$0';
+    $('br').textContent = arv > 0 ? Math.round(bs.roi * 100) + '%' : '0%';
+    $('cashL').textContent = mode === 'cash' ? 'Cash in the deal' : 'Cash to close + carry';
+    $('roiL').textContent = mode === 'cash' ? 'Return on cash' : 'Cash-on-cash return';
+    $('pfBox').classList.toggle('neg', bs.profit < 0);
+    $('assume').textContent = 'Estimate: ' + bs.line + '.';
+    const pill = $('bpill'); pill.className = 'pill';
+    if (arv > 0) { if (bs.profit >= 25000) { pill.classList.add('go'); pill.textContent = 'BUYER SAYS YES'; } else if (bs.profit >= 12000) { pill.classList.add('tight'); pill.textContent = 'TIGHT'; } else { pill.classList.add('no'); pill.textContent = 'BUYER PASSES'; } }
   }
 
   // gate
