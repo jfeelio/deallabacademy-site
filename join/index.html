@@ -73,7 +73,15 @@ mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;pad
 .hero h1{max-width:15em;margin:0 auto}
 .hero .lead{max-width:38em;margin:20px auto 0}
 .hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:980px;margin:clamp(34px,4vw,50px) auto 0;text-align:left}
+.ladder{display:grid;grid-template-columns:1fr 2fr 2fr;gap:14px;max-width:1120px;margin:clamp(34px,4vw,50px) auto 0;text-align:left;align-items:stretch}
+.grp{display:flex;flex-direction:column;background:#F3F7FD;border:1.5px solid #CFDCF0;border-radius:22px;padding:12px}
+.grp.own{background:#EAF2FF;border-color:#9EC2FF}
+.grp.solo{background:transparent;border-style:dashed}
+.gl{font:900 12px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);padding:4px 6px 10px}
+.gl span{display:block;font:600 12.5px Inter;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:3px}
+.grp.own .gl{color:var(--blue2)}
+.gi{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;flex:1}
+.gi .rung{height:100%}
 .rung{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px;transition:border-color .15s,transform .15s}
 .rung:hover{border-color:var(--blue);transform:translateY(-2px)}
 .rung small{display:block;font:800 10.5px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -218,7 +226,7 @@ footer p+p{margin-top:8px}
 }
 
 @media (max-width:980px){
-  .ladder{grid-template-columns:repeat(3,1fr)}
+  .ladder{grid-template-columns:1fr}
   .plans,.mplans,.free,.two{grid-template-columns:1fr}
   .plan.best{order:-1}
   .who{grid-template-columns:1fr}
@@ -226,7 +234,7 @@ footer p+p{margin-top:8px}
 }
 @media (max-width:600px){
   body{font-size:16px}
-  .ladder{grid-template-columns:1fr 1fr}.ladder .rung:last-child{grid-column:span 2}
+
   .math{grid-template-columns:1fr}
   .weeks{grid-template-columns:1fr 1fr}
   .mods{grid-template-columns:1fr}
@@ -257,11 +265,24 @@ footer p+p{margin-top:8px}
     </div>
 
     <div class="ladder">
-      <a class="rung" href="/free/"><small>Free</small><b>$0</b><span>Calculators, Module 01, community</span></a>
-      <a class="rung" href="#monthly"><small>Vault Monthly</small><b>$99<span style="display:inline;font-size:14px">/mo</span></b><span>Ask the Vault + monthly deal teardown</span></a>
-      <a class="rung" href="#monthly"><small>Lab Hours</small><b>$299<span style="display:inline;font-size:14px">/mo</span></b><span>Weekly live Q&amp;A with me + team</span></a>
-      <a class="rung" href="#own"><small>The Course</small><b>$399</b><span>All 13 modules, once, for life</span></a>
-      <a class="rung hot" href="#own"><small>&starf; Best value</small><b>$899</b><span>Course + Vault for life</span></a>
+      <div class="grp solo">
+        <div class="gl">Start here<span>No card</span></div>
+        <div class="gi"><a class="rung" href="/free/"><small>Free</small><b>$0</b><span>Calculators, Module 01, community</span></a></div>
+      </div>
+      <div class="grp">
+        <div class="gl">Monthly Skool packages<span>Access to the team and community</span></div>
+        <div class="gi">
+          <a class="rung" href="#monthly"><small>Vault Monthly</small><b>$99<span style="display:inline;font-size:14px">/mo</span></b><span>Ask the Vault + monthly deal teardown</span></a>
+          <a class="rung" href="#monthly"><small>Lab Hours</small><b>$299<span style="display:inline;font-size:14px">/mo</span></b><span>Weekly live Q&amp;A with me + team</span></a>
+        </div>
+      </div>
+      <div class="grp own">
+        <div class="gl">One-time lifetime fee<span>The course and the Vault AI</span></div>
+        <div class="gi">
+          <a class="rung" href="#own"><small>The Course</small><b>$399</b><span>All 13 modules, once, for life</span></a>
+          <a class="rung hot" href="#own"><small>&starf; Best value</small><b>$899</b><span>Course + Vault for life</span></a>
+        </div>
+      </div>
     </div>
 
     <div class="trust"><span><b>$1M+</b> revenue in 2026<span class="star">*</span></span><span><b>26</b> closed deals</span><span><b>4</b>-person team</span><span><b>Miami-Dade</b>, built from zero in Aug 2025</span></div>
