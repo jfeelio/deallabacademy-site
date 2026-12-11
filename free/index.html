@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Lab Free | Calculators + a full module</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Join Deal Lab free: the MAO calculator and Deal Analyzer we use on every deal, a full course module, a sample lesson and the community.">
+<meta property="og:title" content="Deal Lab Free: our calculators + a full module">
+<meta property="og:description" content="The tools a 7-figure wholesale company uses on every deal. Free.">
+<meta property="og:image" content="https://deallabacademy.com/founders/assets/jorge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* TEST PAGE (12/11): free Skool tier lander. Deal Lab system. */
+:root{color-scheme:light;--navy:#001A3B;--blue:#006AFD;--blue2:#0052C7;--sky:#E8F1FF;--hl:#CFE2FF;--mint:#2EE6A6;--ink:#0B1626;--mute:#4A5872;--line:#DCE3EE;--cream:#F6F9FE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-weight:900;font-size:clamp(34px,5.2vw,60px)}
+h2{font-weight:900;font-size:clamp(27px,3.6vw,42px)}
+h3{font-weight:800;font-size:18px}
+p{margin:0}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4.5vw,16px)}
+.band{padding:clamp(56px,7vw,96px) 0}
+.dark{background:var(--navy);color:#fff}
+.cream{background:var(--cream)}
+.center{text-align:center}
+.pill{display:inline-block;background:var(--blue);color:#fff;font:900 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99px;margin-bottom:18px}
+.dark .pill{background:var(--mint);color:var(--navy)}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;padding:0 .08em}
+.dark mark{background:none;color:var(--mint)}
+.lead{font-size:clamp(17px,1.7vw,20px);color:var(--mute);margin-top:18px}
+.dark .lead{color:#C9D6EA}
+.star{color:var(--blue)}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:12px 34px;border-radius:14px;background:var(--blue);color:#fff;font:900 18px/1.1 Montserrat,Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 0 #003D99,0 18px 30px -12px rgba(0,106,253,.7);transition:transform .12s,box-shadow .12s;text-align:center}
+.btn small{font:600 12.5px Inter;opacity:.85}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #003D99,0 14px 24px -12px rgba(0,106,253,.7)}
+.btn.mint{background:var(--mint);color:var(--navy);box-shadow:0 6px 0 #10A877,0 18px 30px -12px rgba(46,230,166,.6)}
+.cta-note{margin-top:14px;font-size:13.5px;color:var(--mute)}
+.dark .cta-note{color:#9FB0CC}
+:focus-visible{outline:3px solid #7FB2FF;outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(0,26,59,.96);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.top img{height:28px;width:auto}
+.top a.mini{color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 15px;font:700 14px Montserrat;text-decoration:none}
+
+.hero{background:radial-gradient(900px 420px at 50% -10%,#DCEBFF,transparent 70%),#fff;padding:clamp(40px,6vw,76px) 0 clamp(50px,6vw,80px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hgrid .lead{max-width:34em}
+.free-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(46,230,166,.16);color:#0B7A55;font:900 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99px;margin-bottom:18px}
+.free-tag i{width:8px;height:8px;border-radius:50%;background:#10A877}
+.hero .btn{margin-top:28px}
+.kit{background:var(--navy);border-radius:24px;padding:clamp(18px,2.6vw,28px);box-shadow:0 40px 70px -30px rgba(0,26,59,.55);color:#fff;position:relative;overflow:hidden}
+.kit:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 100% 0,rgba(0,106,253,.5),transparent 70%)}
+.kit>*{position:relative}
+.kit .hd{display:flex;align-items:center;justify-content:space-between;font:900 13px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);margin-bottom:14px}
+.kit .hd s{color:#9FB0CC;text-decoration-thickness:2px}
+.it{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;margin-top:9px;font-size:15px;font-weight:600}
+.it i{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:900 10.5px Montserrat;font-style:normal;background:rgba(46,230,166,.15);color:var(--mint)}
+.it small{display:block;font-weight:500;font-size:12.5px;color:#9FB0CC}
+.it span{margin-left:auto;font:900 11px Montserrat;letter-spacing:.1em;color:var(--mint)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.st{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 40px -32px rgba(0,26,59,.4)}
+.st .k{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;font:900 16px Montserrat}
+.st h3{margin-top:14px}
+.st p{color:var(--mute);font-size:14.5px;margin-top:6px}
+
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px;text-align:left}
+.nx{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px}
+.nx small{font:900 11px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.nx b{display:block;font:900 26px Montserrat;margin-top:4px}
+.nx p{font-size:13.5px;color:#C9D6EA;margin-top:4px}
+.nx.hot{border:2px solid var(--mint)}
+
+.who{max-width:760px;margin:30px auto 0;display:grid;gap:10px;text-align:left}
+.who div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15.5px}
+.who div:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;margin-top:1px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/12px no-repeat}
+
+.me{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;max-width:860px;margin:0 auto;text-align:left}
+.me img{border-radius:20px;aspect-ratio:1;object-fit:cover;object-position:center 15%}
+.me p{margin-top:12px;color:var(--mute)}
+.me .sig{font:900 19px Montserrat;color:var(--navy);margin-top:14px}
+
+.final{background:radial-gradient(900px 400px at 50% 0,rgba(0,106,253,.55),transparent 70%),var(--navy)}
+footer{background:#00122A;color:#8A9BB8;font-size:12.5px;padding:32px 0;line-height:1.6}
+footer img{height:24px;width:auto;margin-bottom:12px}
+footer p+p{margin-top:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;font-size:14.5px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);z-index:50;transition:transform .25s;max-width:min(92vw,520px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.toast b{color:var(--mint)}
+
+@media (max-width:900px){.hgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.next{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){body{font-size:16px}.btn{width:100%;padding:12px 18px}.me{grid-template-columns:1fr}.me img{max-width:220px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="/free/" aria-label="Deal Lab Academy"><img src="/founders/assets/logo-white.png" alt="Deal Lab" width="600" height="151"></a>
+    <a class="mini" href="#" data-join>Join free</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <span class="free-tag"><i></i>Free. No card.</span>
+      <h1>The tools a <mark style="white-space:nowrap">7&#8209;figure</mark> wholesale company uses on every deal.<span class="star">*</span> Free.</h1>
+      <p class="lead">Join the free Deal Lab community on Skool. Get the exact calculators we run before every offer, a full module of the course, and a lesson straight out of our acquisitions playbook.</p>
+      <a class="btn" href="#" data-join>Join Deal Lab free &rarr;<small>Takes 30 seconds on Skool</small></a>
+      <p class="cta-note">Already a member? <a href="/calculator/">Open the MAO calculator</a></p>
+    </div>
+    <div class="kit">
+      <div class="hd"><span>Your free kit</span></div>
+      <div class="it"><i>MAO</i><div>MAO calculator<small>Know your max offer in 10 seconds</small></div><span>FREE</span></div>
+      <div class="it"><i>XLS</i><div>Deal Analyzer<small>Our offer + buyer flip check</small></div><span>FREE</span></div>
+      <div class="it"><i>M01</i><div>Module 01: Commitment &amp; model<small>Every lesson in the module</small></div><span>FREE</span></div>
+      <div class="it"><i>M06</i><div>Sample lesson from Acquisitions<small>How we present an offer</small></div><span>FREE</span></div>
+      <div class="it"><i>&#9679;&#9679;</i><div>The Deal Lab community<small>Ask questions, post your deals</small></div><span>FREE</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cream center">
+  <div class="wrap">
+    <span class="pill">How it works</span>
+    <h2>Three steps. <mark>Five minutes.</mark></h2>
+    <div class="steps">
+      <div class="st"><span class="k">1</span><h3>Join on Skool</h3><p>Free account, no card. You're in the community right away.</p></div>
+      <div class="st"><span class="k">2</span><h3>Run a deal through the calculator</h3><p>Plug in the ARV and repairs from a deal you're looking at. See the number we'd offer.</p></div>
+      <div class="st"><span class="k">3</span><h3>Watch Module 01</h3><p>How we think about the business and the model we picked, before you spend a dollar on marketing.</p></div>
+    </div>
+    <div class="who">
+      <div>You're new and want to see how a real wholesale company works before you spend money</div>
+      <div>You have leads but aren't sure what to offer</div>
+      <div>You've bought courses before and want proof first this time</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="me">
+      <img src="/founders/assets/jorge.jpg" alt="Jorge Siverio" width="928" height="1152" loading="lazy">
+      <div>
+        <span class="pill">Why free?</span>
+        <h2>Because you should see how we teach <mark>before you pay us.</mark></h2>
+        <p>In August 2025, my partner and I started Buying Hero in Miami with no deals and no team. We've closed 26 since, and we logged every call, text and dollar along the way. Most of what I paid to learn early on, I'm putting in Deal Lab.</p>
+        <p class="sig">Jorge</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark center">
+  <div class="wrap">
+    <span class="pill">When you're ready</span>
+    <h2>Free is the start. <mark>Here's what's next.</mark></h2>
+    <div class="next">
+      <div class="nx"><small>Vault Monthly</small><b>$99/mo</b><p>Ask our Vault AI anything, plus a real deal teardown every month</p></div>
+      <div class="nx"><small>Lab Hours</small><b>$299/mo</b><p>Weekly live Q&amp;A with me and my team, by topic</p></div>
+      <div class="nx"><small>The Course</small><b>$399</b><p>All 13 modules and 98 lessons, yours for life</p></div>
+      <div class="nx hot"><small>&starf; Best value</small><b>$899</b><p>Course + Vault for life, first month of Lab Hours free</p></div>
+    </div>
+    <p class="cta-note" style="margin-top:22px"><a href="/join/" style="color:#fff">Compare every option &rarr;</a></p>
+  </div>
+</section>
+
+<section class="band final center">
+  <div class="wrap" style="max-width:760px">
+    <h2 style="color:#fff">Run your next deal through <mark>our numbers.</mark></h2>
+    <p class="lead">Free. No card. Leave whenever you want.</p>
+    <div style="margin-top:28px"><a class="btn mint" href="#" data-join>Join Deal Lab free &rarr;<small>On Skool</small></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="/founders/assets/logo-white.png" alt="Deal Lab" width="600" height="151">
+    <p>*$1M+ in revenue in 2026 at Buying Hero, the company I co-own in Miami. Revenue, not profit. Our results. Not a promise.</p>
+    <p>Deal Lab is educational. Nothing here is financial, legal or investment advice, and we make no guarantee of income. Most people who buy a business course earn little or nothing. Talk to a licensed real estate attorney in your state before you contract or assign a property.</p>
+    <p>&copy; 2026 Deal Lab Academy</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  // Paste the free Skool group link here. Empty = preview mode.
+  const SKOOL_URL = '';
+
+  const PIXEL_ID = "1855855268937867";
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID); fbq('track', 'PageView'); fbq('track', 'ViewContent', {content_name: 'Free tier page (test)'});
+
+  const toast = document.getElementById('toast'); let tt;
+  document.querySelectorAll('[data-join]').forEach(a => {
+    if (SKOOL_URL) { a.href = SKOOL_URL; a.target = '_blank'; a.rel = 'noopener'; }
+    a.addEventListener('click', e => {
+      try { fbq('track', 'Lead', {content_name: 'Free Skool join'}); } catch (err) {}
+      if (SKOOL_URL) return;
+      e.preventDefault();
+      toast.innerHTML = '<b>Preview:</b> the free Skool group link isn\'t connected yet.';
+      toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3200);
+    });
+  });
+})();
+</script>
+</body>
+</html>
