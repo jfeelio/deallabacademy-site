@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Deal Lab Vault | Founders Group</title>
+<meta name="description" content="We're opening the entire database behind a 7-figure wholesale company: 9,596 calls, 29,341 texts, 1,172 seller leads and every deal. Plug it into your own AI and ask it anything.">
+<meta property="og:title" content="The Deal Lab Vault: the whole database behind a 7-figure wholesale company">
+<meta property="og:description" content="9,596 calls. 29,341 texts. 1,172 seller leads. Every deal, every dollar. Founders Group, Feb 2027.">
+<meta property="og:image" content="https://deallabacademy.com/founders/assets/jorge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Structure modelled on a high-converting course page (alternating light/dark bands, pill labels,
+   highlighted key words, stat chips, interactive demo, numbered outcomes, long founder story, FAQ).
+   Deal Lab brand: navy #001A3B, blue #006AFD, mint accent #2EE6A6, Montserrat 900 + Inter. */
+:root{color-scheme:light;--navy:#001A3B;--navy2:#062452;--blue:#006AFD;--blue2:#0052C7;--sky:#E8F1FF;--hl:#CFE2FF;--mint:#2EE6A6;--ink:#0B1626;--mute:#4A5872;--line:#DCE3EE;--cream:#F6F9FE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-weight:900;font-size:clamp(34px,5.3vw,62px)}
+h2{font-weight:900;font-size:clamp(28px,3.8vw,46px)}
+h3{font-weight:800;font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4.5vw,16px)}
+.narrow{max-width:820px;margin:0 auto}
+.band{padding:clamp(60px,8vw,110px) 0}
+.dark{background:var(--navy);color:#fff}
+.cream{background:var(--cream)}
+.center{text-align:center}
+.pill{display:inline-block;background:var(--blue);color:#fff;font:900 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:99px;margin-bottom:18px}
+.dark .pill{background:var(--mint);color:var(--navy)}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;padding:0 .08em}
+.dark mark{background:none;color:var(--mint)}
+.lead{font-size:clamp(17px,1.7vw,20px);color:var(--mute);margin-top:18px}
+.dark .lead{color:#C9D6EA}
+.star{color:var(--blue)}
+.dark .star{color:#6FA8FF}
+.btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:12px 34px;border-radius:14px;background:var(--blue);color:#fff;font:900 18px/1.1 Montserrat,Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 6px 0 #003D99,0 18px 30px -12px rgba(0,106,253,.7);transition:transform .12s,box-shadow .12s}
+.btn small{font:600 12.5px Inter;opacity:.85}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #003D99,0 14px 24px -12px rgba(0,106,253,.7)}
+.btn.mint{background:var(--mint);color:var(--navy);box-shadow:0 6px 0 #10A877,0 18px 30px -12px rgba(46,230,166,.6)}
+.btn.mint:hover{box-shadow:0 4px 0 #10A877,0 14px 24px -12px rgba(46,230,166,.6)}
+.cta-note{margin-top:14px;font-size:13.5px;color:var(--mute)}
+.dark .cta-note{color:#9FB0CC}
+:focus-visible{outline:3px solid #7FB2FF;outline-offset:2px}
+
+/* top bar + header */
+.fbar{display:flex;justify-content:center;align-items:center;gap:12px;padding:9px 14px;background:linear-gradient(90deg,#0052C7,#006AFD 50%,#0052C7);color:#fff;text-decoration:none;font-size:14px;line-height:1.3;text-align:center;white-space:nowrap}
+.fbar b{font-weight:800}
+.fb-tag{flex:none;background:#fff;color:var(--blue);font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
+.fb-short{display:none}
+@media (max-width:760px){.fb-long{display:none}.fb-short{display:inline}.fbar{font-size:13px;gap:8px}}
+.top{position:sticky;top:0;z-index:30;background:rgba(0,26,59,.96);backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.top img{height:28px;width:auto}
+.top nav{display:flex;gap:10px;align-items:center}
+.top nav a{color:#C9D6EA;font:700 14px Montserrat;text-decoration:none;padding:8px 10px}
+.top nav a:hover{color:#fff}
+.top nav a.mini{color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:10px;padding:9px 15px}
+@media (max-width:700px){.top nav a.hide-m{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(900px 420px at 50% -10%,#DCEBFF,transparent 70%),#fff;padding:clamp(40px,6vw,76px) 0 clamp(50px,6vw,80px)}
+.hero h1{max-width:16em;margin:0 auto}
+.hero .lead{max-width:40em;margin:20px auto 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:clamp(32px,4vw,48px);text-align:left}
+.vault-card{position:relative;border-radius:22px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:0 40px 70px -30px rgba(0,26,59,.55);aspect-ratio:16/11}
+.vault-card img{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none;object-fit:cover;opacity:.95;mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+.vault-card .vc-in{position:relative;z-index:1;padding:clamp(18px,2.6vw,30px);height:100%;display:flex;flex-direction:column;justify-content:space-between;max-width:62%}
+.vc-tag{display:inline-flex;align-items:center;gap:8px;font:800 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.vc-tag i{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.vc-big{font:900 clamp(30px,3.6vw,46px)/1 Montserrat;letter-spacing:-.03em;margin-top:10px}
+.vc-sub{color:#C9D6EA;font-size:14px;margin-top:6px}
+.vc-feed{display:grid;gap:6px;margin-top:14px}
+.vc-feed div{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:7px 10px;font-size:12.5px;color:#E6EEFA;opacity:0;transform:translateY(6px);animation:feed .5s forwards}
+.vc-feed div:nth-child(2){animation-delay:.5s}.vc-feed div:nth-child(3){animation-delay:1s}
+@keyframes feed{to{opacity:1;transform:none}}
+.vc-feed b{font:800 11px Montserrat;color:var(--mint);flex:none}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.chips div{background:var(--navy);color:#fff;border-radius:12px;padding:10px;text-align:center}
+.chips b{display:block;font:900 20px Montserrat;letter-spacing:-.02em}
+.chips span{font-size:11.5px;color:#9FB0CC}
+.side{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,30px);box-shadow:0 30px 60px -36px rgba(0,26,59,.4)}
+.side .seat{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px}
+.side .seat b{font:900 15px Montserrat}
+.side .seat span{font-size:13px;color:#C9D6EA}
+.side .seat .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px rgba(46,230,166,.2)}
+.side .btn{width:100%;margin-top:16px}
+.side ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
+.side li{display:flex;gap:10px;font-size:14.5px;color:var(--ink);line-height:1.4}
+.side li:before,.chk li:before{content:"";flex:none;width:20px;height:20px;border-radius:50%;margin-top:1px;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:clamp(30px,4vw,44px);padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.trust b{color:var(--navy);font-family:Montserrat}
+
+/* vault wall */
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.stat{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px 20px;text-align:left;position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(rgba(0,106,253,.45),transparent 70%)}
+.stat .n{font:900 clamp(32px,3.6vw,46px)/1 Montserrat;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .l{margin-top:8px;font-weight:700;font-size:15px}
+.stat .d{margin-top:4px;font-size:13px;color:#9FB0CC;line-height:1.4}
+.stat.hero-s{grid-column:span 2;background:linear-gradient(135deg,#0052C7,#006AFD)}
+.stat.hero-s .d{color:#DCE8FF}
+.ticker{margin-top:34px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker div{display:flex;gap:10px;width:max-content;animation:tick 40s linear infinite}
+.ticker span{flex:none;border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:8px 14px;font-size:13.5px;color:#D6E0F0;background:rgba(255,255,255,.04)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.never{margin:44px auto 0;max-width:760px;background:rgba(46,230,166,.08);border:1px solid rgba(46,230,166,.35);border-radius:18px;padding:22px 24px;text-align:left;font-size:16.5px;color:#E6EEFA}
+.never b{color:#fff}
+
+/* ask the vault */
+.ask-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);margin-top:40px;align-items:start}
+.steps{display:grid;gap:10px}
+.stp{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;text-align:left}
+.stp .num{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--sky);color:var(--blue);font:900 15px Montserrat}
+.stp.on{border-color:var(--blue);box-shadow:0 14px 30px -18px rgba(0,106,253,.5)}
+.stp.on .num{background:var(--blue);color:#fff}
+.stp small{display:block;font:800 11px Montserrat;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+.stp h3{font-size:17px;margin-top:2px}
+.stp p{font-size:14px;color:var(--mute);margin-top:4px}
+.demo{background:linear-gradient(160deg,#DCEBFF,#EEF5FF);border-radius:24px;padding:clamp(14px,2vw,22px);box-shadow:0 30px 60px -36px rgba(0,26,59,.4)}
+.chat{background:#fff;border-radius:18px;box-shadow:0 10px 30px -18px rgba(0,26,59,.35);overflow:hidden}
+.chat .bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font:800 14px Montserrat;color:var(--navy)}
+.chat .bar i{width:28px;height:28px;border-radius:8px;background:var(--navy);display:grid;place-items:center;color:var(--mint);font-style:normal;font-size:14px}
+.chat .bar span{margin-left:auto;font:600 12px Inter;color:var(--mute)}
+.qs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 0}
+.q{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:600 13px Inter;color:var(--navy);cursor:pointer;text-align:left}
+.q:hover{border-color:var(--blue)}
+.q[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.conv{padding:16px;min-height:300px;display:flex;flex-direction:column;gap:12px}
+.msg-u{align-self:flex-end;max-width:85%;background:var(--blue);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14.5px}
+.msg-a{align-self:flex-start;max-width:95%;background:var(--sky);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.msg-a b{color:var(--navy)}
+.msg-a .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.msg-a .src span{font:700 11px Inter;color:var(--blue);background:#fff;border:1px solid #C9D8F2;border-radius:6px;padding:3px 7px}
+.typing{display:inline-flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:#8FA3C4;animation:bounce 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-5px)}}
+.demo .foot{font-size:12px;color:var(--mute);padding:10px 4px 0;text-align:center}
+
+/* compare */
+.cmp{margin-top:40px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.cmp .row{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.1)}
+.cmp .row:first-child{border-top:0;background:rgba(255,255,255,.06)}
+.cmp .row div{padding:15px 18px;font-size:15px;color:#D6E0F0}
+.cmp .row div:first-child{font-weight:700;color:#fff}
+.cmp .row div:last-child{background:rgba(0,106,253,.16);color:#fff;font-weight:600}
+.cmp .row:first-child div{font:900 13px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:#9FB0CC}
+.cmp .row:first-child div:last-child{color:var(--mint)}
+.x{color:#FF8A80;font-weight:800;margin-right:6px}.ok{color:var(--mint);font-weight:800;margin-right:6px}
+
+/* inside */
+.inside{display:grid;gap:18px;margin-top:40px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -36px rgba(0,26,59,.45)}
+.item:nth-child(even) .vis{order:-1}
+.item .txt{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;justify-content:center}
+.item .tag{font:900 11px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.item h3{font-size:clamp(21px,2.2vw,27px)}
+.item p{color:var(--mute);margin-top:10px;font-size:15.5px}
+.chk{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.chk li{display:flex;gap:10px;font-size:14.5px;line-height:1.4}
+.vis{background:var(--navy);color:#fff;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;overflow:hidden;min-height:260px}
+.vis:before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 100% 0,rgba(0,106,253,.45),transparent 70%)}
+.vis>*{position:relative}
+.file{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.file i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-style:normal;font:800 10px Montserrat;background:rgba(46,230,166,.15);color:var(--mint)}
+.file span{margin-left:auto;color:#9FB0CC;font-size:12px;white-space:nowrap}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mods div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;font-size:12.5px;color:#E6EEFA}
+.mods b{color:var(--mint);font-family:Montserrat;margin-right:6px}
+.prompt{background:#0B2450;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;font:500 13.5px/1.5 ui-monospace,Consolas,monospace;color:#DCE8FF}
+.prompt b{color:var(--mint);font-weight:600}
+
+/* outcomes */
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;text-align:left}
+.out{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line);box-shadow:0 18px 40px -32px rgba(0,26,59,.4)}
+.out .k{display:inline-block;background:var(--navy);color:#fff;font:900 12px Montserrat;border-radius:7px;padding:4px 8px}
+.out h3{margin-top:12px;font-size:18px}
+.out p{color:var(--mute);font-size:14.5px;margin-top:6px}
+
+/* receipts */
+.deals{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.deals img{border-radius:16px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6);aspect-ratio:4/5;object-fit:cover;width:100%}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.proof div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;text-align:left}
+.proof b{display:block;font:900 26px Montserrat;color:#fff}
+.proof span{font-size:14px;color:#C9D6EA}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.story aside{position:sticky;top:120px}
+.pcard{background:var(--navy);color:#fff;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,26,59,.6)}
+.pcard img{aspect-ratio:4/4.4;object-fit:cover;object-position:center 15%;width:100%}
+.pcard .in{padding:16px}
+.pcard b{font:900 18px Montserrat}
+.pcard small{display:block;color:#9FB0CC;font-size:13px;margin-top:2px}
+.pcard .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pcard .st div{background:rgba(255,255,255,.07);border-radius:10px;padding:8px;text-align:center}
+.pcard .st b{display:block;font-size:16px;color:var(--mint)}
+.pcard .st span{font-size:11px;color:#9FB0CC}
+.story .body h2{font-size:clamp(28px,3.4vw,42px)}
+.story .body .kick{font-weight:700;color:var(--mute);margin-bottom:10px}
+.story .body p{margin-top:16px;font-size:17px}
+.story .body h3{margin-top:34px;font-size:22px;padding-left:12px;border-left:4px solid var(--blue)}
+.pull{margin:26px 0 6px;background:var(--sky);border-radius:16px;padding:20px 22px;font:800 clamp(19px,2vw,23px)/1.3 Montserrat;color:var(--navy)}
+.sig{margin-top:22px;font:900 20px Montserrat;color:var(--navy)}
+
+/* faq */
+.faq{max-width:820px;margin:36px auto 0;display:grid;gap:10px;text-align:left}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px 0;font:800 16.5px Montserrat;color:var(--navy)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:900 18px/1 Montserrat;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 18px;color:var(--mute);font-size:15.5px}
+
+.final{background:radial-gradient(900px 400px at 50% 0,rgba(0,106,253,.55),transparent 70%),var(--navy)}
+footer{background:#00122A;color:#8A9BB8;font-size:12.5px;padding:32px 0;line-height:1.6}
+footer img{height:24px;width:auto;margin-bottom:12px}
+footer p+p{margin-top:8px}
+
+.ask-grid,.cmp,.inside,.faq,.outs,.proof{text-align:left}
+.stat.wide{grid-column:span 2}
+.vis.photo{padding:0}.vis.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.ask-grid,.story{grid-template-columns:1fr}
+  .story aside{position:static;max-width:380px}
+  .wall{grid-template-columns:1fr 1fr}
+  .item{grid-template-columns:1fr}.item:nth-child(even) .vis{order:0}
+  .outs{grid-template-columns:1fr 1fr}
+  .deals{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .chips{grid-template-columns:1fr 1fr}
+  .wall{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:16px 14px}.stat.hero-s{grid-column:span 2}
+  .vault-card{aspect-ratio:auto;min-height:330px}.vault-card .vc-in{max-width:72%}
+  .outs,.proof{grid-template-columns:1fr}
+  .cmp .row{grid-template-columns:1fr 1fr}.cmp .row div:first-child{grid-column:span 2;padding-bottom:4px}.cmp .row:first-child div:first-child{display:none}
+  .mods{grid-template-columns:1fr}
+  .btn{width:100%;padding:12px 18px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="fbar" href="#apply"><span class="fb-tag">Founders Group</span><span class="fb-long">Limited seats. Launching <b>Feb 2027</b>. The whole Vault, the course and me.</span><span class="fb-short">Limited seats &middot; Feb 2027</span><b>Apply &rarr;</b></a>
+  <div class="wrap">
+    <a href="/founders/" aria-label="Deal Lab Academy"><img src="assets/logo-white.png" alt="Deal Lab" width="600" height="151"></a>
+    <nav><a class="hide-m" href="#vault">The Vault</a><a class="hide-m" href="#inside">What's inside</a><a class="hide-m" href="/calculator/">Free MAO calculator</a><a class="mini" href="#apply">Apply</a></nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero center">
+  <div class="wrap">
+    <span class="pill">For wholesalers tired of guessing</span>
+    <h1>We're opening the <mark>entire database</mark> behind a 7-figure wholesale company.<span class="star">*</span></h1>
+    <p class="lead"><b style="color:var(--ink)">9,596 calls. 29,341 texts. 1,172 seller leads.</b> Every offer, every contract, every dollar we spent and every deal that fell apart. Plug it into your own AI and ask it anything. <mark>This has never been done before.</mark></p>
+
+    <div class="hero-grid">
+      <div>
+        <div class="vault-card">
+          <img src="assets/jorge.jpg" alt="Jorge, co-owner of Buying Hero" width="928" height="1152">
+          <div class="vc-in">
+            <div>
+              <span class="vc-tag"><i></i>The Vault &middot; unlocked</span>
+              <div class="vc-big">38,937</div>
+              <div class="vc-sub">real calls and texts with sellers, from lead to closing table</div>
+            </div>
+            <div class="vc-feed" aria-hidden="true">
+              <div><b>ASK</b>How do you answer "my house is worth more"?</div>
+              <div><b>ASK</b>Which mail list made us the most money?</div>
+              <div><b>ASK</b>Why did 9 of our contracts fall apart?</div>
+            </div>
+          </div>
+        </div>
+        <div class="chips">
+          <div><b>9,596</b><span>seller calls</span></div>
+          <div><b>29,341</b><span>texts</span></div>
+          <div><b>634</b><span>call transcripts</span></div>
+          <div><b>23</b><span>closed deals</span></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="seat"><span class="dot"></span><div><b>Founders Group &middot; Feb 2027</b><br><span>Limited seats. Application only.</span></div></div>
+        <ul>
+          <li>The Vault: our full de-identified database, ready for your AI</li>
+          <li>The Deal Lab course: 13 modules, 98 lessons</li>
+          <li>The prompt library to work the Vault like an analyst</li>
+          <li>Our scripts, SOPs, deal analyzer and checklists</li>
+          <li>Live access to me while you build</li>
+        </ul>
+        <a class="btn" href="https://apply.deallabacademy.com/?utm_source=vault&amp;utm_medium=hero#apply">Apply for a Founders seat &rarr;<small>30-minute call with Jorge</small></a>
+        <p class="cta-note" style="text-align:center">No pitch deck. We see if it's a fit, then talk seats.</p>
+      </div>
+    </div>
+
+    <div class="trust"><span><b>$1M+</b> revenue in 2026<span class="star">*</span></span><span><b>4</b>-person team</span><span><b>23</b> closings, each backed by a closing statement</span><span><b>Miami-Dade</b>, built from zero in Aug 2025</span></div>
+  </div>
+</section>
+
+<!-- THE VAULT -->
+<section class="band dark center" id="vault">
+  <div class="wrap">
+    <span class="pill">The Vault</span>
+    <h2>Every call. Every text. Every deal.<br><mark>Opened up for you.</mark></h2>
+    <p class="lead narrow">Courses tell you what someone remembers doing. The Vault is what we actually did, logged as it happened, from our first lead to our 23rd closing.</p>
+
+    <div class="wall">
+      <div class="stat hero-s reveal"><div class="n" data-to="38937">0</div><div class="l">Seller conversations</div><div class="d">9,596 calls and 29,341 texts, logged in our CRM from first contact to close</div></div>
+      <div class="stat reveal"><div class="n" data-to="1172">0</div><div class="l">Seller leads</div><div class="d">With source, motivation and outcome</div></div>
+      <div class="stat reveal"><div class="n" data-to="427">0</div><div class="l">Hours on the phone</div><div class="d">25,599 minutes of real seller calls</div></div>
+      <div class="stat reveal"><div class="n" data-to="634">0</div><div class="l">Call transcripts</div><div class="d">658,000 words of what sellers actually say</div></div>
+      <div class="stat reveal"><div class="n" data-to="197">0</div><div class="l">Offers made</div><div class="d">The number, the reaction and what happened next</div></div>
+      <div class="stat reveal"><div class="n" data-to="43">0</div><div class="l">Signed contracts</div><div class="d">Including the 9 that fell apart, and why</div></div>
+      <div class="stat reveal"><div class="n" data-to="2036">0</div><div class="l">Deal files</div><div class="d">Contracts, closing statements, lien searches, photos</div></div>
+      <div class="stat hero-s reveal"><div class="n" data-to="25">0</div><div class="l">Marketing campaigns, with the spend</div><div class="d">Mail, Google PPC, Facebook, probate and more: cost per lead, cost per deal, what we cut</div></div>
+      <div class="stat wide reveal"><div class="n" data-to="44">0</div><div class="l">Deal email trails</div><div class="d">Seller, attorney, title and buyer, start to finish</div></div>
+    </div>
+
+    <div class="ticker" aria-hidden="true"><div>
+      <span>Inbound call scripts</span><span>Price objection guide</span><span>Offer emails</span><span>"NEW CONTRACT" intake email</span><span>Lien searches</span><span>Closing statements</span><span>Mail creatives</span><span>Cost per deal by channel</span><span>Dispo call guide</span><span>Speed-to-lead data</span><span>Fall-out post-mortems</span><span>KPI trackers</span><span>Lead Manager SOP</span><span>Rehab budgets</span>
+      <span>Inbound call scripts</span><span>Price objection guide</span><span>Offer emails</span><span>"NEW CONTRACT" intake email</span><span>Lien searches</span><span>Closing statements</span><span>Mail creatives</span><span>Cost per deal by channel</span><span>Dispo call guide</span><span>Speed-to-lead data</span><span>Fall-out post-mortems</span><span>KPI trackers</span><span>Lead Manager SOP</span><span>Rehab budgets</span>
+    </div></div>
+
+    <div class="never"><b>Why nobody does this:</b> it's embarrassing. You see every lowball that got hung up on, every list that burned money and every deal that died at the title company. We're showing you anyway, because that's the stuff that actually teaches you. Every seller name, phone number and address is removed.</div>
+  </div>
+</section>
+
+<!-- ASK THE VAULT -->
+<section class="band cream center">
+  <div class="wrap">
+    <span class="pill">How it works</span>
+    <h2>Your own AI. Our whole company.<br><mark>Ask it anything.</mark></h2>
+    <div class="ask-grid">
+      <div class="steps">
+        <div class="stp on"><span class="num">1</span><div><small>Step 1</small><h3>Load the Vault into your AI</h3><p>ChatGPT, Claude or any AI that reads files. We show you the setup in one short lesson.</p></div></div>
+        <div class="stp"><span class="num">2</span><div><small>Step 2</small><h3>Use our prompts</h3><p>Copy-paste prompts built to pull scripts, numbers and patterns out of the data.</p></div></div>
+        <div class="stp"><span class="num">3</span><div><small>Step 3</small><h3>Get answers from real deals</h3><p>Not opinions. What happened on our calls, with the numbers behind it.</p></div></div>
+        <div class="stp"><span class="num">4</span><div><small>Step 4</small><h3>Run it in your market</h3><p>Turn what worked for us into your scripts, your budget and your follow-up.</p></div></div>
+      </div>
+      <div class="demo">
+        <div class="chat">
+          <div class="bar"><i>&#10022;</i>Ask the Vault<span>Example answers from our data</span></div>
+          <div class="qs" role="group" aria-label="Example questions">
+            <button type="button" class="q" data-q="0" aria-pressed="true">How fast should I call a new lead?</button>
+            <button type="button" class="q" data-q="1" aria-pressed="false">What does a deal cost to get?</button>
+            <button type="button" class="q" data-q="2" aria-pressed="false">Why do contracts fall apart?</button>
+            <button type="button" class="q" data-q="3" aria-pressed="false">Which mail areas worked best?</button>
+            <button type="button" class="q" data-q="4" aria-pressed="false">How long from contract to close?</button>
+          </div>
+          <div class="conv" id="conv" aria-live="polite"></div>
+        </div>
+        <p class="foot">Answers summarize our real 2025&ndash;2026 data. Your AI gives you the full detail, down to the call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="band dark center">
+  <div class="wrap">
+    <span class="pill">Not another course</span>
+    <h2>Every wholesaling course teaches the theory.<br><mark>This one hands you the evidence.</mark></h2>
+    <div class="cmp">
+      <div class="row"><div></div><div>A typical course</div><div>Deal Lab + the Vault</div></div>
+      <div class="row"><div>Scripts</div><div><span class="x">&times;</span>What should work</div><div><span class="ok">&check;</span>634 transcripts of what did</div></div>
+      <div class="row"><div>Marketing</div><div><span class="x">&times;</span>"Mail works, trust me"</div><div><span class="ok">&check;</span>Cost per lead and per deal, by channel</div></div>
+      <div class="row"><div>Mistakes</div><div><span class="x">&times;</span>Left out</div><div><span class="ok">&check;</span>Every fall-out, with the reason</div></div>
+      <div class="row"><div>Proof</div><div><span class="x">&times;</span>Screenshots and a rented Lambo</div><div><span class="ok">&check;</span>23 closings matched to closing statements</div></div>
+      <div class="row"><div>When you're stuck</div><div><span class="x">&times;</span>Rewatch the video</div><div><span class="ok">&check;</span>Ask the Vault, then ask me</div></div>
+      <div class="row"><div>Built by</div><div><span class="x">&times;</span>Someone who sells courses</div><div><span class="ok">&check;</span>A wholesale company that's still closing deals</div></div>
+    </div>
+    <div style="margin-top:40px"><a class="btn mint" href="https://apply.deallabacademy.com/?utm_source=vault&amp;utm_medium=compare#apply">I want the Vault &rarr;<small>Apply for a Founders seat</small></a></div>
+  </div>
+</section>
+
+<!-- INSIDE -->
+<section class="band center" id="inside">
+  <div class="wrap">
+    <span class="pill">Everything inside</span>
+    <h2>What you get as a <mark>Founder</mark></h2>
+    <div class="inside">
+      <div class="item reveal">
+        <div class="txt"><div class="tag">01 &middot; The core</div><h3>The Vault</h3><p>Our full company database, cleaned of seller identity and organized so your AI can search it in seconds.</p>
+          <ul class="chk"><li>Every logged call and text, plus 634 full transcripts</li><li>1,172 leads with source, motivation and outcome</li><li>Every offer, contract and fall-out</li><li>Marketing spend and results by channel and campaign</li></ul></div>
+        <div class="vis">
+          <div class="file"><i>CSV</i>leads_2025-2026<span>1,172 rows</span></div>
+          <div class="file"><i>CSV</i>calls_and_texts<span>38,937 rows</span></div>
+          <div class="file"><i>TXT</i>call_transcripts<span>634 files</span></div>
+          <div class="file"><i>CSV</i>offers_contracts_closings<span>197 &middot; 43 &middot; 23</span></div>
+          <div class="file"><i>CSV</i>marketing_by_channel<span>25 campaigns</span></div>
+        </div>
+      </div>
+      <div class="item reveal">
+        <div class="txt"><div class="tag">02 &middot; The playbook</div><h3>The Deal Lab course</h3><p>How we built it, in order, step by step. Short lessons, no filler, real numbers on every slide.</p>
+          <ul class="chk"><li>13 modules, 98 lessons</li><li>From LLC and contracts to your first hire</li><li>A quick win in your first 48 hours</li></ul></div>
+        <div class="vis"><div class="mods">
+          <div><b>00</b>Our story</div><div><b>01</b>Commitment &amp; model</div><div><b>02</b>Legal foundation</div><div><b>03</b>Paperwork &amp; infrastructure</div><div><b>04</b>Marketing</div><div><b>05</b>Lead management</div><div><b>06</b>Acquisitions</div><div><b>07</b>Transaction management</div><div><b>08</b>Dispositions</div><div><b>09</b>Team &amp; partners</div><div><b>10</b>Tools &amp; CRM</div><div><b>11</b>AI &amp; automation</div><div><b>12</b>Metrics &amp; scaling</div>
+        </div></div>
+      </div>
+      <div class="item reveal">
+        <div class="txt"><div class="tag">03 &middot; The shortcut</div><h3>The Vault prompt library</h3><p>You don't need to be technical. Copy a prompt, paste it into your AI, get an answer built from 38,937 real conversations.</p>
+          <ul class="chk"><li>Script builders for every objection</li><li>Market and list analysis prompts</li><li>Deal review and offer prompts</li></ul></div>
+        <div class="vis">
+          <div class="prompt"><b>&gt;</b> Find every call where the seller said the house was worth more. Group how we answered, and show which answers led to a signed contract.</div>
+          <div class="prompt"><b>&gt;</b> Compare cost per deal across every marketing channel. Which would you cut first with a $5K/month budget?</div>
+        </div>
+      </div>
+      <div class="item reveal">
+        <div class="txt"><div class="tag">04 &middot; The toolkit</div><h3>Scripts, SOPs and tools</h3><p>The documents our team runs on every day, ready to copy.</p>
+          <ul class="chk"><li>Inbound call script and price objection guide</li><li>Lead Manager SOP and the NEW CONTRACT intake email</li><li>Deal Analyzer and MAO calculator</li><li>Dispo call guide and buyer questions</li></ul></div>
+        <div class="vis">
+          <div class="file"><i>DOC</i>Inbound call script<span>Lead Manager</span></div>
+          <div class="file"><i>DOC</i>Price objection guide<span>Acquisitions</span></div>
+          <div class="file"><i>XLS</i>Deal Analyzer<span>MAO + flip check</span></div>
+          <div class="file"><i>DOC</i>Dispo call guide<span>Dispositions</span></div>
+        </div>
+      </div>
+      <div class="item reveal">
+        <div class="txt"><div class="tag">05 &middot; Founders only</div><h3>Live access to me</h3><p>The Founders Group is small on purpose. You build, you get stuck, you bring it to me, and we work it out with the data.</p>
+          <ul class="chk"><li>Live group calls</li><li>A private community of Founders</li><li>First look at every Vault update</li></ul></div>
+        <div class="vis photo"><img src="assets/jorge.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+    <div style="margin-top:40px"><a class="btn" href="https://apply.deallabacademy.com/?utm_source=vault&amp;utm_medium=inside#apply">Apply for a Founders seat &rarr;<small>Limited seats &middot; Feb 2027</small></a></div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="band cream center">
+  <div class="wrap">
+    <span class="pill">Your new edge</span>
+    <h2>Here's what you'll be able to do</h2>
+    <div class="outs">
+      <div class="out reveal"><span class="k">01</span><h3>Answer any objection</h3><p>With the words that worked on real sellers, not a guru's guess.</p></div>
+      <div class="out reveal"><span class="k">02</span><h3>Spend marketing money like an owner</h3><p>Know what a lead and a deal really cost before you spend a dollar.</p></div>
+      <div class="out reveal"><span class="k">03</span><h3>Make offers with confidence</h3><p>Know your MAO, your opening number and your walk-away line.</p></div>
+      <div class="out reveal"><span class="k">04</span><h3>Keep deals from dying</h3><p>Spot the title, lien and tenant problems that killed 9 of our contracts.</p></div>
+      <div class="out reveal"><span class="k">05</span><h3>Follow up like a machine</h3><p>Some of our best deals signed after 4 and 5 months of follow-up.</p></div>
+      <div class="out reveal"><span class="k">06</span><h3>Run lean</h3><p>Build the 4-person, AI-assisted setup instead of a call center.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECEIPTS -->
+<section class="band dark center">
+  <div class="wrap">
+    <span class="pill">Receipts</span>
+    <h2>Real deals. <mark>Closed &amp; funded.</mark></h2>
+    <p class="lead narrow">A few of the 23. Every deal in the Vault is matched to a closing statement, an ALTA or a wire.</p>
+    <div class="deals">
+      <img src="assets/deal1.jpg" alt="Closed and funded: Kendall West, sold for $589,750" width="720" height="900" loading="lazy">
+      <img src="assets/deal2.jpg" alt="Closed and funded: Miami Gardens, sold for $405,000" width="720" height="900" loading="lazy">
+      <img src="assets/deal3.jpg" alt="Closed and funded: North Miami, sold for $355,000" width="720" height="900" loading="lazy">
+      <img src="assets/deal4.jpg" alt="Closed and funded: Miami Gardens, sold for $444,000" width="720" height="900" loading="lazy">
+    </div>
+    <div class="proof">
+      <div><b>23</b><span>closings in our first stretch, each one verified</span></div>
+      <div><b>36 days</b><span>median from signed contract to closing</span></div>
+      <div><b>4 people</b><span>no call center, no office</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="band">
+  <div class="wrap story">
+    <aside>
+      <div class="pcard">
+        <img src="assets/jorge.jpg" alt="Jorge Siverio" width="928" height="1152" loading="lazy">
+        <div class="in"><b>Jorge Siverio</b><small>Co-owner, Buying Hero &middot; Founder, Deal Lab</small>
+          <div class="st"><div><b>$1M+</b><span>2026 revenue*</span></div><div><b>23</b><span>closings</span></div><div><b>4</b><span>people</span></div></div></div>
+      </div>
+    </aside>
+    <div class="body">
+      <span class="pill">My story</span>
+      <p class="kick">Why I'm opening our books to strangers&hellip;</p>
+      <h2>I had a full-time job, a family, and <mark>zero deals.</mark></h2>
+      <p>In August 2025, my partner Adrian and I started Buying Hero in Miami. No deals. No team. No idea which marketing would work.</p>
+      <p>Our first mail vendor flopped. Our first two contracts weren't even clean wins: one fell apart, the other turned into a flip. I spent money learning lessons a course should have taught me.</p>
+      <h3>So we did it differently</h3>
+      <p>We didn't out-hustle anyone on the phones. We built a machine: marketing that makes sellers call us, AI that handles the follow-up, and a tiny team where everyone owns one lane.</p>
+      <p>And because I'm a numbers guy, <mark>we logged everything.</mark> Every call, every text, every offer, every dollar of marketing, every deal that died.</p>
+      <div class="pull">In 2026, a 4-person team did over $1M in revenue.<span class="star">*</span></div>
+      <h3>Then I realized what we were sitting on</h3>
+      <p>When I sat down to build a course, I went through all of it: 38,937 calls and texts, 634 transcripts, 2,036 deal files. The real lessons weren't in my memory. They were in the data.</p>
+      <p>The words that got a hostile seller to soften. The distressed lists that pulled 5 to 9 times the response of our general mail, on 4% of the budget. The code liens that held closings up for weeks.</p>
+      <p>No guru will show you that, because it shows their mistakes too. <mark>I'm handing you all of it,</mark> with the AI tools to actually use it.</p>
+      <p>The Founders Group is the first group to get the Vault, the course and me. It's small, it starts in February 2027, and it's by application.</p>
+      <p class="sig">Jorge</p>
+      <a class="btn" style="margin-top:22px" href="https://apply.deallabacademy.com/?utm_source=vault&amp;utm_medium=story#apply">Apply for a Founders seat &rarr;<small>30-minute call with me</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band cream center">
+  <div class="wrap">
+    <span class="pill">FAQ</span>
+    <h2>Questions before you apply</h2>
+    <div class="faq">
+      <details><summary>What exactly is the Vault?</summary><p>Our company's real operating data from 2025 and 2026: seller leads, logged calls and texts, call transcripts, offers, contracts, closings, deal files and marketing spend by channel. It comes as organized files your AI can read, plus a prompt library to pull answers out of it.</p></details>
+      <details><summary>Are seller names and phone numbers in there?</summary><p>No. Every seller name, phone number, email and address is removed before anything goes in the Vault. You get the conversations and the numbers, not the people.</p></details>
+      <details><summary>Which AI do I need?</summary><p>Any AI that can read files, like ChatGPT or Claude. A paid plan works best for a dataset this size. We walk you through the setup in one short lesson.</p></details>
+      <details><summary>I'm brand new. Is this for me?</summary><p>Yes, if you're serious. The course takes you from setup to first deal, in order. The Vault means you're learning from real outcomes instead of guessing.</p></details>
+      <details><summary>I already wholesale. What's in it for me?</summary><p>Benchmarks. Compare your speed to lead, cost per deal, offer-to-contract rate and fall-out rate against ours, and find the leak.</p></details>
+      <details><summary>Do I have to be in Miami?</summary><p>No. The data is from Miami-Dade, but the systems are the same anywhere. The course shows you how to adjust prices, lists and budgets for your market.</p></details>
+      <details><summary>I have a full-time job. Can I do this?</summary><p>That's how I built it. The system leans on marketing and automation, not on you sitting on the phone eight hours a day.</p></details>
+      <details><summary>When does it start, and what does it cost?</summary><p>The Founders Group launches in February 2027 with a limited number of seats. We go over pricing on your call, after we know it's a fit.</p></details>
+      <details><summary>Is this income guaranteed?</summary><p>No. Our results are our results. Most people who buy any course make little or no money. What you get here is our real data and systems, and what you do with them is up to you.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="band final center" id="apply">
+  <div class="wrap narrow">
+    <span class="pill" style="background:var(--mint);color:var(--navy)">Founders Group &middot; Feb 2027</span>
+    <h2 style="color:#fff">You can keep guessing.<br><mark style="background:none;color:var(--mint)">Or you can read our data.</mark></h2>
+    <p class="lead" style="color:#C9D6EA">Limited seats. Apply, book a 30-minute call with me, and we'll see if it's a fit.</p>
+    <div style="margin-top:30px"><a class="btn mint" href="https://apply.deallabacademy.com/?utm_source=vault&amp;utm_medium=final#apply">Apply for a Founders seat &rarr;<small>Takes 60 seconds</small></a></div>
+    <p class="cta-note" style="color:#9FB0CC">Not ready? <a href="/calculator/" style="color:#fff">Try the free MAO calculator</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-white.png" alt="Deal Lab" width="600" height="151">
+    <p>*$1M+ in revenue in 2026 at Buying Hero, the company I co-own in Miami. Revenue, not profit. Our results. Not a promise. Vault figures cover Aug 2025 to Nov 2026 and will be updated at year-end.</p>
+    <p>Deal Lab is educational. Nothing here is financial, legal or investment advice, and we make no guarantee of income. Most people who buy a business course earn little or nothing. Talk to a licensed real estate attorney in your state before you contract or assign a property.</p>
+    <p>&copy; 2026 Deal Lab Academy</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const PIXEL_ID = "1855855268937867";
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID); fbq('track', 'PageView'); fbq('track', 'ViewContent', {content_name: 'Vault sales page'});
+
+  // carry UTMs to the application links
+  const q = new URLSearchParams(location.search);
+  document.querySelectorAll('a[href*="apply.deallabacademy.com"]').forEach(a => {
+    const u = new URL(a.href);
+    ['utm_campaign','utm_content','fbclid'].forEach(k => q.get(k) && u.searchParams.set(k, q.get(k)));
+    a.href = u.toString();
+    a.addEventListener('click', () => { try { fbq('trackCustom', 'FoundersApplyClick', {from: u.searchParams.get('utm_medium')}); } catch (e) {} });
+  });
+  document.querySelector('.fbar').href = 'https://apply.deallabacademy.com/?utm_source=vault&utm_medium=banner#apply';
+
+  // reveal + count-up
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    const n = e.target.querySelector('.n[data-to]');
+    if (n) { const to = +n.dataset.to, t0 = performance.now(), d = 1400;
+      const step = t => { const k = Math.min(1, (t - t0) / d); n.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }
+  }), { threshold: .2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Ask the Vault demo (answers summarize real Buying Hero data, Aug 2025 - Nov 2026)
+  const QA = [
+    { q: 'How fast should I call a new lead?',
+      a: 'Our <b>median speed to lead was 10.4 minutes</b>, and we reached 36% of leads in under 5 minutes. We made contact with <b>80% of leads</b>. The deals that closed were mostly called fast and followed up for weeks.',
+      s: ['1,172 leads', 'call logs'] },
+    { q: 'What does a deal cost to get?',
+      a: 'Across the period: <b>Google PPC came to about $15.2K per closed deal</b> (6 closings, $91K spend) and <b>direct mail about $11&ndash;12K per deal</b> (17 closings). Facebook leads hadn’t closed a deal yet. That’s why we judge channels on cost per deal, not cost per lead.',
+      s: ['marketing by channel', 'closings'] },
+    { q: 'Why do contracts fall apart?',
+      a: '<b>9 of our 32 finished contracts fell apart (28%).</b> The slow and failed ones almost always had a city or county problem (code liens, re-occupancy certificates), a tenant, or a novation stuck on the MLS. Now we check permits and liens before we sign.',
+      s: ['43 contracts', 'deal email trails'] },
+    { q: 'Which mail areas worked best?',
+      a: 'Per 1,000 pieces, <b>Miami Gardens</b> (2.6 leads, 4 contracts on ~11.8K pieces) and <b>Homestead</b> (2.3 leads, 4 contracts on ~12.6K pieces) beat everything. Hialeah was the weakest: 0.9 leads per 1,000 and 1 contract on ~17.9K pieces.',
+      s: ['mail campaigns', 'leads by city'] },
+    { q: 'How long from contract to close?',
+      a: '<b>Median 36 days</b>, ranging from 14 to 74. The longest ones had a lien, a tenant or a permit problem. One deal with four heirs in two states still closed in 21 days because the paperwork was lined up early.',
+      s: ['closing statements', 'deal email trails'] }
+  ];
+  const conv = document.getElementById('conv');
+  let timer;
+  const show = i => {
+    clearTimeout(timer);
+    document.querySelectorAll('.q').forEach(b => b.setAttribute('aria-pressed', +b.dataset.q === i));
+    conv.innerHTML = `<div class="msg-u">${QA[i].q}</div><div class="msg-a"><span class="typing"><i></i><i></i><i></i></span></div>`;
+    timer = setTimeout(() => {
+      conv.lastElementChild.innerHTML = QA[i].a + `<div class="src">${QA[i].s.map(x => '<span>Source: ' + x + '</span>').join('')}</div>`;
+    }, 700);
+  };
+  document.querySelectorAll('.q').forEach(b => b.addEventListener('click', () => show(+b.dataset.q)));
+  show(0);
+
+  // step highlight cycles
+  const stps = document.querySelectorAll('.stp'); let si = 0;
+  setInterval(() => { stps[si].classList.remove('on'); si = (si + 1) % stps.length; stps[si].classList.add('on'); }, 2600);
+})();
+</script>
+</body>
+</html>
