@@ -170,6 +170,12 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .gate .lock{width:44px;height:44px;margin:0 auto 10px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
 .gate h3{color:var(--navy);font-size:19px}
 .gate p{color:var(--mute);font-size:13.5px;margin:6px 0 12px}
+.gv{list-style:none;margin:0 0 14px;padding:10px 12px;text-align:left;background:#fff;border:1.5px solid rgba(0,106,253,.25);border-radius:12px;box-shadow:0 6px 18px rgba(4,26,58,.08)}
+.gv li{position:relative;padding:6px 0 6px 30px;border-bottom:1px solid var(--line)}
+.gv li:last-child{border-bottom:0}
+.gv li::before{content:"";position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:#16c784 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.gv b{display:block;color:var(--navy);font-size:14.5px;line-height:1.25}
+.gv span{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
 .gate input[type=text],.gate input[type=email],.gate input[type=tel]{width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font:500 15px Inter;margin-bottom:8px;background:#fff}
 .gate input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,106,253,.15)}
 .gate .btn{width:100%;min-height:50px;margin-top:4px}
@@ -372,7 +378,14 @@ footer p+p{margin-top:8px}
             <form id="gate" novalidate>
               <div class="lock"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
               <h3>Unlock your offer ladder</h3>
-              <p>Opening offer, each concession, your walk-away and what your buyer makes, cash or hard money. Free.</p>
+              <p>Free. Takes 10 seconds. You get:</p>
+              <ul class="gv">
+                <li><b>Your opening offer</b><span>Start low with a number you can defend</span></li>
+                <li><b>Every counter, step by step</b><span>So you never jump straight to your max</span></li>
+                <li><b>Your walk-away number</b><span>The line where the deal stops making sense</span></li>
+                <li><b>What your buyer makes</b><span>Cash and hard money, so you know it'll sell</span></li>
+                <li><b>Our full Deal Analyzer sheet</b><span>Plus the whole breakdown sent to your inbox</span></li>
+              </ul>
               <input type="text" name="firstName" placeholder="First name" autocomplete="given-name" required>
               <input type="email" name="email" placeholder="Email" autocomplete="email" required>
               <input type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel">
