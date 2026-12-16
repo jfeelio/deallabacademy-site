@@ -1,0 +1,32 @@
+/* Shared look for Deal Lab policy + welcome pages. Brand: navy #001A3B, blue #006AFD, Montserrat + Inter. */
+:root{color-scheme:light;--navy:#001A3B;--blue:#006AFD;--sky:#E8F1FF;--mint:#2EE6A6;--ink:#0B1626;--mute:#4A5872;--line:#DCE3EE}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(32px,5vw,48px)}
+h2{font-weight:800;font-size:22px;margin:40px 0 10px}
+h3{font-weight:800;font-size:18px;margin:24px 0 6px}
+p,ul,ol{margin:0 0 14px}
+li{margin:6px 0}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{background:var(--navy);padding:16px 20px}
+.top a{display:inline-block}
+.top img{height:26px;width:auto;display:block}
+.hero{background:var(--navy);color:#fff;padding:24px 20px 44px}
+.hero p{color:#C9D5E8;margin-top:12px}
+.wrap{max-width:760px;margin-inline:auto}
+main{padding:36px 20px 64px}
+.box{background:var(--sky);border:1px solid #BBD5FF;border-radius:16px;padding:20px 22px;margin:18px 0 24px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin:6px 0 8px}
+.small{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font:800 17px Montserrat,Inter,sans-serif;text-decoration:none}
+.btn.ghost{background:none;color:var(--blue);border:2px solid var(--blue)}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 14px 52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:800 17px/36px Montserrat,sans-serif;text-align:center}
+.steps b{display:block}
+footer{background:#00122A;color:#8A9BB8;font-size:13px;line-height:1.6;padding:28px 20px}
+footer a{color:#C9D5E8}
+footer p{margin:0 0 6px}

@@ -52,6 +52,9 @@ mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;pad
 .btn.ghost:hover{box-shadow:0 4px 0 #C9D4E5}
 .dark .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);box-shadow:none}
 .cta-note{margin-top:14px;font-size:13.5px;color:var(--mute)}
+.buy-note{max-width:720px;margin:26px auto 0;text-align:center;font-size:14.5px;color:var(--mute);line-height:1.55}
+.buy-note b{color:var(--ink)}
+footer .legal a{color:#C9D5E8}
 .dark .cta-note{color:#9FB0CC}
 :focus-visible{outline:3px solid #7FB2FF;outline-offset:2px}
 
@@ -270,7 +273,7 @@ footer p+p{margin-top:8px}
   <div class="wrap">
     <span class="pill">Own it for life</span>
     <h2>Pay once. <mark>Keep it forever.</mark></h2>
-    <p class="lead narrow">No subscription. Every update is yours, free, for as long as Deal Lab exists. Or join our community for free.</p>
+    <p class="lead narrow">No subscription. Every update is yours, free, for as long as Deal Lab runs it. Or join our community for free.</p>
 
     <div class="plans">
       <div class="plan">
@@ -318,6 +321,7 @@ footer p+p{margin-top:8px}
         <a class="btn" href="#" data-plan="lifetime">Get the course + Vault &rarr;<small>$899 once</small></a>
       </div>
     </div>
+    <p class="buy-note"><b>Founding price. Access opens <span data-open>in February 2027</span>.</b> Full refund any time before then, and for 14 days after. Secure checkout by Stripe. By buying, you agree to our <a href="/terms/">Terms</a> and <a href="/refunds/">Refund Policy</a>.</p>
   </div>
 </section>
 
@@ -377,6 +381,7 @@ footer p+p{margin-top:8px}
     <h2>Questions before you join</h2>
     <div class="faq">
       <details><summary>What's the difference between the Course and Course + Vault AI?</summary><p>The Course teaches you the system, step by step. The Vault shows you what actually happened when we ran it: every call, text, offer and closing, through an AI you can ask anything. Course + Vault adds the Vault AI for life, the prompt library and every future Vault update.</p></details>
+      <details><summary>When do I get access?</summary><p>You're buying at the founding price before the doors open. Access opens <span data-open>in February 2027</span>, and we'll email your login that day. Until then you can join the free community and use the calculator. Changed your mind? Full refund any time before access opens, and for 14 days after.</p></details>
       <details><summary>What does "lifetime" mean?</summary><p>One payment, no renewals. You keep access to everything in your package, including future updates, for as long as Deal Lab runs it.</p></details>
       <details><summary>Are seller names and phone numbers in the Vault?</summary><p>No. Seller names, phone numbers, emails and addresses are removed. You get the lessons and the numbers, not the people.</p></details>
       <details><summary>What do I get for free?</summary><p>Join the Deal Lab community on Skool and you get our MAO calculator and Deal Analyzer, every lesson in Module 01, and a sample lesson from Acquisitions. No card needed.</p></details>
@@ -393,6 +398,7 @@ footer p+p{margin-top:8px}
     <h2 style="color:#fff">Stop guessing.<br><mark style="background:none;color:var(--mint)">Learn from what actually happened.</mark></h2>
     <p class="lead" style="color:#C9D6EA">One payment. The course, the Vault AI and every update, for life.</p>
     <div style="margin-top:30px"><a class="btn mint" href="#" data-plan="lifetime">Get the course + Vault &rarr;<small>$899 once</small></a></div>
+    <p class="cta-note">Access opens <span data-open>in February 2027</span>. Full refund before then and for 14 days after. <a href="/refunds/" style="color:#fff">Refund Policy</a></p>
     <p class="cta-note">Not ready? <a href="/free/" style="color:#fff">Join our community for free</a>.</p>
   </div>
 </section>
@@ -402,6 +408,7 @@ footer p+p{margin-top:8px}
     <img src="/founders/assets/logo-white.png" alt="Deal Lab" width="600" height="151">
     <p>*$1M+ in revenue in 2026 at Buying Hero, the company I co-own in Miami. Revenue, not profit. Our results. Not a promise. Vault counts cover Aug 2025 to Dec 15, 2026 and will be updated at year-end.</p>
     <p>Deal Lab is educational. Nothing here is financial, legal or investment advice, and we make no guarantee of income. Most people who buy a business course earn little or nothing. Talk to a licensed real estate attorney in your state before you contract or assign a property.</p>
+    <p class="legal"><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></p>
     <p>&copy; 2026 Deal Lab Academy</p>
   </div>
 </footer>
@@ -413,6 +420,9 @@ footer p+p{margin-top:8px}
 (() => {
   // Paste the Stripe / Skool checkout links here when they exist. Empty = preview mode.
   const CHECKOUT = { 'course': '', 'lifetime': '' };
+  // Opening date shown next to every Buy button. Empty = "in February 2027". Keep in sync with /welcome/.
+  const OPEN_DATE = "";
+  if (OPEN_DATE) document.querySelectorAll('[data-open]').forEach(el => el.textContent = 'on ' + OPEN_DATE);
   const NAMES = { 'course': 'The Course ($399)', 'lifetime': 'Course + Vault AI ($899)' };
   const VALUE = { 'course': 399, 'lifetime': 899 };
 

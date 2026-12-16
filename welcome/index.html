@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're in | Deal Lab</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/legal/legal.css">
+<style>
+.hero{padding-bottom:52px}
+.pill{display:inline-block;background:var(--mint);color:var(--navy);font:800 13px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 14px;margin-bottom:16px}
+.when{font:800 20px/1.3 Montserrat,sans-serif;color:#fff;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/"><img src="/founders/assets/logo-white.png" alt="Deal Lab" width="600" height="151"></a></div></header>
+<div class="hero"><div class="wrap">
+  <span class="pill">Payment received</span>
+  <h1 id="h1">You're in. Welcome to Deal Lab.</h1>
+  <p id="pkg">Thanks for joining. Your receipt is on its way to your email.</p>
+  <p class="when" id="when"></p>
+</div></div>
+<main><div class="wrap">
+  <h2 style="margin-top:0">What happens next</h2>
+  <ol class="steps">
+    <li><b>Check your email</b>You'll get a payment receipt from Stripe and a welcome email from us. If you don't see it in a few minutes, check spam and promotions.</li>
+    <li id="stepOpen"><b>Watch for your login</b><span id="openTxt">We'll email your login on opening day, to the address you used at checkout.</span></li>
+    <li><b>Join the free community today</b>Meet the group, grab the MAO calculator and Deal Analyzer, and start Module 01 while you wait.</li>
+    <li><b>Run a deal through the calculator</b>The same MAO math we use on every offer.</li>
+  </ol>
+  <div class="cta">
+    <a class="btn" id="skool" href="/free/">Join the community &rarr;</a>
+    <a class="btn ghost" href="/calculator/">Open the MAO calculator</a>
+  </div>
+
+  <div class="box" style="margin-top:36px">
+    <p><b>Changed your mind?</b> You can get a full refund any time before access opens, and for 14 days after. Just email <a href="mailto:support@deallabacademy.com">support@deallabacademy.com</a>. Details are in our <a href="/refunds/">Refund Policy</a>.</p>
+  </div>
+  <p class="small">Questions about your order? Email <a href="mailto:support@deallabacademy.com">support@deallabacademy.com</a> and include the email you bought with.</p>
+</div></main>
+<footer><div class="wrap">
+  <p><a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></p>
+  <p>&copy; 2026 Deal Lab Academy</p>
+</div></footer>
+<script>
+(() => {
+  // ---- CONFIG (keep in sync with /join/) ----
+  const OPEN_DATE = "";                 // e.g. "February 2, 2027". Empty = "in February 2027".
+  const OPEN_FALLBACK = "in February 2027";
+  const ACCESS_OPEN = false;            // flip to true on opening day
+  const SKOOL_URL = "";                 // paid Skool invite link; empty = /free/ (the free group)
+  const PIXEL_ID = "1855855268937867";
+  const PLANS = {
+    course:   { name: "The Course",        value: 399 },
+    lifetime: { name: "Course + Vault AI", value: 899 }
+  };
+  // Stripe payment link "after payment" redirect:
+  // https://deallabacademy.com/welcome/?p=course&session_id={CHECKOUT_SESSION_ID}
+  // https://deallabacademy.com/welcome/?p=lifetime&session_id={CHECKOUT_SESSION_ID}
+  // -------------------------------------------
+
+  const q = new URLSearchParams(location.search);
+  const plan = PLANS[q.get('p')];
+  const sid = q.get('session_id') || '';
+  const $ = id => document.getElementById(id);
+
+  if (plan) $('pkg').textContent = 'Thanks for joining ' + plan.name + '. Your receipt is on its way to your email.';
+  if (SKOOL_URL) $('skool').href = SKOOL_URL;
+
+  if (ACCESS_OPEN) {
+    $('when').textContent = 'Your access is open now.';
+    $('stepOpen').innerHTML = '<b>Log in</b>Your login link is in the welcome email. Use the same email you bought with.';
+  } else {
+    const when = OPEN_DATE ? 'on ' + OPEN_DATE : OPEN_FALLBACK;
+    $('when').textContent = 'Access opens ' + when + '. Founding members get in first.';
+  }
+
+  // Meta pixel: Purchase, once per checkout session (eventID lets Meta dedupe with a server-side event later).
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', PIXEL_ID); fbq('track', 'PageView');
+  if (plan && sid) {
+    const key = 'dl_purchase_' + sid;
+    let seen = false; try { seen = !!localStorage.getItem(key); } catch (e) {}
+    if (!seen) {
+      fbq('track', 'Purchase', { value: plan.value, currency: 'USD', content_name: plan.name, content_ids: [q.get('p')], content_type: 'product' }, { eventID: sid });
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+    }
+  }
+})();
+</script>
+</body>
+</html>
